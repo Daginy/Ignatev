@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Ignatev.Domain/Ignatev.Domain.csproj" Id="c1af18f5-eb35-4cac-a152-2969abfb3e3a" />
   <Project Path="IgnatevUI/IgnatevUI.csproj" />
 </Solution>
