@@ -1,4 +1,5 @@
-﻿@{
+﻿@using System.Security.Claims
+@{
     var controller = ViewData["Controller"].ToString();
     var area = ViewData["Area"].ToString();
 }
@@ -11,7 +12,12 @@ nav-link @(controller == "home" ? "active" : "")" asp-controller="home" asp-acti
         <a class="nav-item  nav-link
             @(controller == "product" ? "active" : "") "
             asp-controller="Product" asp-action="index">Каталог</a>
-         <a class="nav-item  nav-link
-            @(area == "admin" ? "active" : "") "
-            asp-area="admin" asp-page="/index">Администрирование</a>
+@if (User.HasClaim(ClaimTypes.Role, "admin"))
+{
+    <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
+       asp-area="Admin"
+       asp-page="/Index">
+        Администрирование
+    </a>
+}
     </div>

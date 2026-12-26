@@ -1,26 +1,77 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@inject SignInManager<IdentityUser> SignInManager
-@inject UserManager<IdentityUser> UserManager
+@using IgnatevUI.Data
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
 
-<ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))
 {
-    <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
-        </form>
-    </li>
+    <div class="dropdown ms-auto">
+        <button class="btn btn-secondary dropdown-toggle"
+                type="button"
+                id="dropdownMenuButton"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+
+            @User.Identity?.Name
+
+            <img src="~/images/default-profile-picture.png"
+                 width="30"
+                 alt="User"
+                 class="rounded" />
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end"
+            aria-labelledby="dropdownMenuButton">
+
+            <li>
+                <span class="dropdown-item-text">
+                    <img src="~/images/default-profile-picture.png"
+                         width="50"
+                         alt="User"
+                         class="rounded" />
+
+                    @User.Identity?.Name
+                </span>
+            </li>
+
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+
+            <li>
+                <form id="logoutForm"
+                      asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="/"
+                      method="post">
+
+                    <button id="logout"
+                            type="submit"
+                            class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </button>
+
+                </form>
+            </li>
+        </ul>
+    </div>
 }
 else
 {
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </li>
+    <div class="navbar-nav ms-auto">
+        <a class="nav-item nav-link"
+           asp-area="Identity"
+           asp-page="/Account/Login">
+            <i class="fas fa-sign-in-alt"></i>
+            Войти
+        </a>
+
+        <a class="nav-item nav-link"
+           asp-area="Identity"
+           asp-page="/Account/Register">
+            <i class="fas fa-user-plus"></i>
+            Зарегистрироваться
+        </a>
+    </div>
 }
-</ul>
