@@ -1,0 +1,83 @@
+﻿@implements IDisposable
+
+@if (ProductService.TotalPages > 1)
+{
+    <div class="btn-group mt-3" role="group" aria-label="Пагинация">
+
+        <!-- Предыдущая страница -->
+        <button type="button"
+                class="btn btn-outline-primary"
+                disabled="@(!PreviousEnabled)"
+                @onclick="() => OnPageSelected(ProductService.CurrentPage - 1)">
+            &laquo;
+        </button>
+
+        <!-- Номера страниц -->
+        @for (int i = 1; i <= ProductService.TotalPages; i++)
+        {
+            var temp = i;
+
+            <button type="button"
+                    class="btn btn-outline-primary @(IsActive(temp) ? "active" : "")"
+                    @onclick="() => OnPageSelected(temp)">
+                @temp
+            </button>
+        }
+
+        <!-- Следующая страница -->
+        <button type="button"
+                class="btn btn-outline-primary"
+                disabled="@(!NextEnabled)"
+                @onclick="() => OnPageSelected(ProductService.CurrentPage + 1)">
+            &raquo;
+        </button>
+
+    </div>
+}
+
+@code {
+    [CascadingParameter]
+    public IProductService<Tech> ProductService { get; set; } = null!;
+
+    [Parameter]
+    public EventCallback PageChanged { get; set; }
+
+    // Подписка на событие изменения списка
+    protected override void OnInitialized()
+    {
+        ProductService.ListChanged += StateHasChanged;
+    }
+
+    // Доступность предыдущей страницы
+    private bool PreviousEnabled =>
+        ProductService.CurrentPage > 1;
+
+    // Доступность следующей страницы
+    private bool NextEnabled =>
+        ProductService.CurrentPage < ProductService.TotalPages;
+
+    // Проверка текущей страницы
+    private bool IsActive(int pageNo)
+    {
+        return pageNo == ProductService.CurrentPage;
+    }
+
+    // Обработка переключения страницы
+    private async Task OnPageSelected(int pageNo)
+    {
+        if (pageNo == ProductService.CurrentPage)
+        {
+            return;
+        }
+
+        await ProductService.GetProducts(pageNo);
+
+        await PageChanged.InvokeAsync();
+    }
+
+    // Отписка от события
+    public void Dispose()
+    {
+        ProductService.ListChanged -= StateHasChanged;
+    }
+}

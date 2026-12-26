@@ -1,0 +1,37 @@
+﻿@if (Tech != null)
+{
+    <div class="card mt-5" style="width: 18rem;">
+
+        <img src="@Tech.Image"
+             class="card-img-top"
+             style="height: 250px; object-fit: contain;"
+             alt="@Tech.Name" />
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                @Tech.Name
+            </h5>
+
+            <p class="card-text">
+                @Tech.Specs
+            </p>
+
+            <p class="card-text">
+                Категория: @Tech.Category?.Name
+            </p>
+
+            <h4>
+                <span class="badge bg-secondary">
+                    @Tech.Price.ToString("F2") BYN
+                </span>
+            </h4>
+
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Tech? Tech { get; set; }
+}

@@ -1,0 +1,42 @@
+﻿@page "/products"
+@rendermode InteractiveServer
+@inject IProductService<Tech> ProductService
+
+<PageTitle>Каталог товаров</PageTitle>
+
+<CascadingValue Value="ProductService">
+
+    <!-- Список товаров -->
+    <TechesList TechSelected="ShowDetails" />
+
+    <!-- Переключение страниц -->
+    <Pager PageChanged="ClearSelection" />
+
+</CascadingValue>
+
+<!-- Подробная информация о товаре -->
+<TechDetails Tech="SelectedTech" />
+
+@code {
+    // Выбранный товар
+    private Tech? SelectedTech { get; set; }
+
+    // Первоначальная загрузка товаров
+    protected override async Task OnInitializedAsync()
+    {
+        await ProductService.GetProducts();
+    }
+
+    // Отображение выбранного товара
+    private void ShowDetails(int id)
+    {
+        SelectedTech = ProductService.Products
+            .FirstOrDefault(t => t.Id == id);
+    }
+
+    // Сброс выбранного товара
+    private void ClearSelection()
+    {
+        SelectedTech = null;
+    }
+}

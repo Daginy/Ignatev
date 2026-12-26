@@ -1,0 +1,62 @@
+﻿@implements IDisposable
+
+<h3>Список товаров</h3>
+
+@if (ProductService.Products.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in ProductService.Products)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>
+                        <button class="btn btn-outline-dark"
+                                @onclick="() => OnTechSelected(item.Id)">
+                            Подробно
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Товары отсутствуют</p>
+}
+
+@code {
+    // Получение сервиса от родительского компонента
+    [CascadingParameter]
+    public IProductService<Tech> ProductService { get; set; } = null!;
+
+    // Событие выбора товара
+    [Parameter]
+    public EventCallback<int> TechSelected { get; set; }
+
+    // Инициализация компонента
+    protected override void OnInitialized()
+    {
+        ProductService.ListChanged += StateHasChanged;
+    }
+
+    // Обработка нажатия кнопки
+    private async Task OnTechSelected(int id)
+    {
+        await TechSelected.InvokeAsync(id);
+    }
+
+    // Отписка от события
+    public void Dispose()
+    {
+        ProductService.ListChanged -= StateHasChanged;
+    }
+}
