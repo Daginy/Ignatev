@@ -56,8 +56,19 @@ builder.Services.AddRazorPages(options =>
 });
 
 // Регистрация сервисов
-builder.Services.AddScoped<ICategoryService, MemoryCategoryService>();
-builder.Services.AddScoped<IProductService, MemoryProductService>();
+builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(
+    options =>
+    {
+        options.BaseAddress = new Uri(
+            "https://localhost:7002/api/Categories/");
+    });
+
+builder.Services.AddHttpClient<IProductService, ApiProductService>(
+    options =>
+    {
+        options.BaseAddress = new Uri(
+            "https://localhost:7002/api/Teches/");
+    });
 
 var app = builder.Build();
 

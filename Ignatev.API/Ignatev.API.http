@@ -1,0 +1,6 @@
+@Ignatev.API_HostAddress = http://localhost:5126
+
+GET {{Ignatev.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
